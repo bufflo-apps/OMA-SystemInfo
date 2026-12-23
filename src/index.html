@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<title>OMA-SystemInfo</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav class="menubar" id="menubar">
+    <div class="menu">
+      <button class="menu-btn" data-menu="file" data-i18n="menuFile">File</button>
+      <div class="menu-list hidden" id="menu-file">
+        <button id="mRefresh" data-i18n="refreshNow">Refresh now</button>
+        <button id="mQuit" data-i18n="quit">Quit</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="edit" data-i18n="menuEdit">Edit</button>
+      <div class="menu-list hidden" id="menu-edit">
+        <button id="mCopy" data-i18n="copySummary">Copy summary</button>
+        <button id="mClearGraph" data-i18n="clearGraph">Clear graph</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="tools" data-i18n="menuTools">Tools</button>
+      <div class="menu-list hidden" id="menu-tools">
+        <button id="mPause" data-i18n="pause">Pause</button>
+        <button id="mSettings" data-i18n="settings">Settings</button>
+      </div>
+    </div>
+    <div class="menu">
+      <button class="menu-btn" data-menu="help" data-i18n="menuHelp">Help</button>
+      <div class="menu-list hidden" id="menu-help">
+        <button id="mAbout" data-i18n="about">About</button>
+      </div>
+    </div>
+    <span class="spacer"></span>
+    <span class="badge" data-i18n="readOnly">Read-only — nothing is changed</span>
+  </nav>
+  <div id="resultBar" class="result hidden"><span id="resultText"></span>
+    <button id="resultClose" aria-label="Close">✕</button></div>
+</header>
+
+<main>
+  <section id="identityPane">
+    <div class="row wrap">
+      <div>
+        <div class="host" id="hostName">—</div>
+        <div class="hint" id="hostMeta">—</div>
+      </div>
+      <span class="spacer"></span>
+      <div class="uptime-box">
+        <div class="card-label" data-i18n="uptime">Uptime</div>
+        <div class="uptime-value" id="uptimeValue">—</div>
+      </div>
+      <label class="row"><span data-i18n="refreshEvery">Refresh every</span>
+        <select id="refreshSel">
+          <option value="1">1s</option><option value="2">2s</option>
+          <option value="5">5s</option><option value="10">10s</option>
+        </select></label>
+      <button id="pauseBtn" data-i18n="pause">Pause</button>
+      <button id="refreshBtn" class="primary" data-i18n="refreshNow">Refresh now</button>
+    </div>
+  </section>
+
+  <section id="cardsPane">
+    <div class="cards">
+      <div class="card">
+        <div class="card-label" data-i18n="cpu">CPU</div>
+        <div class="card-value" id="cpuValue">—</div>
+        <div class="bar"><div class="bar-fill" id="cpuBar"></div></div>
+        <div class="card-sub" id="cpuSub">—</div>
+        <div class="cores" id="coreBars"></div>
+      </div>
+      <div class="card">
+        <div class="card-label" data-i18n="memory">Memory</div>
+        <div class="card-value" id="memValue">—</div>
+        <div class="bar"><div class="bar-fill mem" id="memBar"></div></div>
+        <div class="card-sub" id="memSub">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label" data-i18n="disk">Disk (/)</div>
+        <div class="card-value" id="diskValue">—</div>
+        <div class="bar"><div class="bar-fill disk" id="diskBar"></div></div>
+        <div class="card-sub" id="diskSub">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label" data-i18n="network">Network</div>
+        <div class="card-value small" id="netValue">—</div>
+        <div class="card-sub" id="netSub">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label" data-i18n="temperature">Temperature</div>
+        <div class="card-value" id="tempValue">—</div>
+        <div class="card-sub" id="tempSub">—</div>
+      </div>
+      <div class="card">
+        <div class="card-label">GPU</div>
+        <div class="card-value" id="gpuValue">—</div>
+        <div class="bar"><div class="bar-fill gpu" id="gpuBar"></div></div>
+        <div class="card-sub" id="gpuSub">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="graphPane">
+    <div class="row wrap">
+      <h2 data-i18n="graphTitle">CPU / Memory (recent readings)</h2>
+      <span class="spacer"></span>
+      <span class="graph-legend"><span class="lg cpu">—</span><span data-i18n="cpu">CPU</span>
+        <span class="lg mem">—</span><span data-i18n="memory">Memory</span></span>
+    </div>
+    <div class="graph-wrap"><canvas id="graph" width="900" height="150"></canvas></div>
+  </section>
+
+  <section id="summaryPane">
+    <div class="row wrap">
+      <h2 data-i18n="summaryTitle">Summary (copyable)</h2>
+      <span class="spacer"></span>
+      <button id="copyBtn" class="primary" data-i18n="copySummary">Copy summary</button>
+    </div>
+    <textarea id="summaryText" readonly rows="8" spellcheck="false"></textarea>
+    <p class="hint" data-i18n="summaryHint">The same text the Copy button puts on the clipboard. Sensors this computer does not expose show as n/a — never a made-up number.</p>
+  </section>
+</main>
+
+<div id="settingsPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="row"><span data-i18n="theme">Theme</span>
+      <select id="setTheme"></select></label>
+    <label class="row"><span data-i18n="language">Language</span>
+      <select id="setLang"><option value="en">English</option><option value="ko">한국어</option></select></label>
+    <label class="row"><span data-i18n="refreshEvery">Refresh every</span>
+      <select id="setRefresh">
+        <option value="1">1s</option><option value="2">2s</option>
+        <option value="5">5s</option><option value="10">10s</option>
+      </select></label>
+    <p class="hint" id="dataPath"></p>
+    <div class="modal-actions">
+      <button id="settingsClose" class="primary" data-i18n="saveClose">Save &amp; Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="aboutPanel" class="modal hidden">
+  <div class="modal-card">
+    <h2 data-i18n="about">About</h2>
+    <p class="about-text" data-i18n="aboutText">Live system info for Linux, split from the BuffloALL system module: CPU (total and per core), memory and swap, root disk usage and read/write rate, network down/up speed, temperature, GPU and uptime, plus a copyable text summary. Read-only: it never kills programs, drops caches or changes any setting, and needs no root or password. Temperature comes from hwmon sensors and GPU usage from nvidia-smi or AMD sysfs; where a computer exposes neither (for example many Intel iGPUs), the card honestly shows n/a.</p>
+    <div class="modal-actions">
+      <button id="aboutClose" class="primary" data-i18n="close">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<footer><span id="status"></span><span class="spacer"></span><span>omasysteminfo-v2 · v0.2.0</span></footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[package]
+name = "omasysteminfo-core"
+version = "0.2.0"
+edition = "2021"
+description = "OMA-SystemInfo core logic (Linux /proc and /sys parsing, split from BuffloALL system module)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1"
