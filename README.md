@@ -1,5 +1,7 @@
 # OMA-SystemInfo
 
+![OMA-SystemInfo screenshot](docs/screenshot.png)
+
 ## v1 (0.2.0) — live system info, read-only
 
 Split from the BuffloALL v11 system module (`crates/system-core`):
