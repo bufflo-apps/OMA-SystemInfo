@@ -1,0 +1,75 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Split from BuffloALL v11 system module (crates/system-core): same measurement parsers/rules, process list and every action (kill/disable/block/cache-drop/nice) removed, read-only. CPU total+per-core/model/cores/load, memory+swap (used=total-MemAvailable), root disk usage + whole-disk read/write MB/s (partitions not double-counted), network down/up Mbps + since-boot totals (loopback excluded), hwmon temperature (original priority, GPU-temp fallback), GPU via nvidia-smi/AMD sysfs cached 2s, uptime/hostname/OS/kernel. Missing sensors show n/a, never invented. CPU/memory recent graph, refresh interval 1/2/5/10s saved, Pause/Resume, Refresh now, copyable plain-text summary (box = clipboard). Progress status + done/failure notices. Pastel caramel chip icon (no face-like elements), Cafe Caramel default, 10 themes, English default/Korean saved, name in title bar only, File/Edit/Tools/Help menu, footer omasysteminfo-v3 · v0.3.0. Xubuntu 24.04 KDE X11. v3: disk usage via statvfs(2) syscall (no df child process), all real mounts table (device/type/used/available/%, read-only tag, pseudo filesystems filtered), battery card (capacity/status/health/cycles/voltage, n/a on desktops), full sensor list (hwmon temperature/fan/voltage + thermal zones), SMART check button (smartctl -H -A -i once on click only, read-only, no sudo; n/a with reason when unavailable), export summary txt / snapshot json / history csv to Downloads (never overwrites), threshold alerts opt-in (default off, CPU/memory/temp/disk/battery-low, desktop notify-send + in-app bar, 5-min cooldown per kind), polling stops while window hidden and resumes on show, strict CSP (tauri.conf + meta, no unsafe script). Search box filters mounts/sensors/SMART. v5: real RAM Top 10 by PSS + unused-cache reclaim every 10 min (systemd timer, one pkexec approval, off by default, removable) — the one read-only exception. Footer omasysteminfo-v5 · v0.5.0.",
+      "features": [
+        "CPU total % + per-core bars, model, core count, load average 1/5/15",
+        "Memory %/GB, available, cache, swap used/total",
+        "Root disk usage %/GB + whole-disk read/write MB/s",
+        "Network download/upload Mbps + totals since boot (loopback excluded)",
+        "Temperature from hwmon (GPU-temp fallback), GPU from nvidia-smi / AMD sysfs; n/a when the machine exposes neither",
+        "Uptime, hostname, OS name, kernel",
+        "CPU/memory graph of recent readings; refresh interval 1/2/5/10s saved, Pause/Resume, Refresh now",
+        "Copyable plain-text summary (same in the box and on the clipboard)",
+        "Read-only: no kill, no cache drop, no changes, no root/password",
+        "10 themes, Cafe Caramel default, English default / Korean saved",
+        "Settings ~/.local/share/omasysteminfo/settings.json",
+        "All mounts via statvfs (no df process), pseudo filesystems filtered, read-only tag",
+        "Battery capacity/status/health/cycles/voltage (n/a on desktops)",
+        "All sensors: hwmon temperature/fan/voltage + thermal zones",
+        "SMART health on explicit button only (smartctl, read-only, no sudo, n/a with reason)",
+        "Export summary .txt / snapshot .json / history .csv to Downloads, never overwrites",
+        "Threshold alerts opt-in default off (CPU/memory/temp/disk/battery), 5-min cooldown",
+        "Polling stops while window hidden, resumes when shown",
+        "Strict CSP in tauri.conf.json and index.html meta",
+        "Search filters mounts/sensors/SMART lists",
+        "Real RAM Top 10 by PSS (smaps_rollup, grouped by executable, RSS fallback counted)",
+        "Unused-cache reclaim every 10 min via systemd timer (one pkexec approval, removable, status last/next) + reclaim now"
+      ],
+      "github": "",
+      "id": "omasysteminfo",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v5",
+      "links": [],
+      "memo": "v5: 실제 RAM Top10(PSS) + 안 쓰는 캐시 10분마다 회수(systemd 타이머, pkexec 1회 승인, 기본 꺼짐). v4는 changelog 재빌드. PC 빌드·실행 미확인.",
+      "name": "OMA-SystemInfo",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: CPU/memory/disk/network/temperature/GPU/uptime live cards + per-core bars + graph, refresh interval setting, copyable summary. Read-only split from BuffloALL system module.",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-SystemInfo (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-28",
+          "note": "statvfs mounts (df removed), battery, full sensors, SMART check button, export txt/json/csv, opt-in threshold alerts, polling stops when hidden, strict CSP, search filter."
+        },
+        {
+          "version": "v4",
+          "date": "2026-12-28",
+          "note": "Changelog/version-display rebuild of v3. No functional change."
+        },
+        {
+          "version": "v5",
+          "date": "2026-12-29",
+          "status": "최신",
+          "blocked": false,
+          "memo": "",
+          "note": "v5: real RAM Top 10 by PSS + unused-cache reclaim every 10 min (sync+drop_caches=3, systemd timer, one pkexec approval, status last/next, remove, reclaim now)."
+        }
+      ],
+      "zip_prefix": "omasysteminfo",
+      "app_no": "035"
+    }
+  ]
+}
